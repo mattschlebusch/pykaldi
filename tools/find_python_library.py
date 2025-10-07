@@ -20,7 +20,6 @@
 #
 #############################################################################
 
-import distutils.sysconfig as du_sysconfig
 import itertools
 import os
 import sys
@@ -67,10 +66,8 @@ def get_python_library(python_version):
 
         # Ensure the value injected by virtualenv is
         # returned on windows.
-        # Because calling `sysconfig.get_config_var('multiarchsubdir')`
-        # returns an empty string on Linux, `du_sysconfig` is only used to
-        # get the value of `LIBDIR`.
-        libdir = du_sysconfig.get_config_var('LIBDIR')
+        # Get the library directory from sysconfig
+        libdir = sysconfig.get_config_var('LIBDIR')
         if sysconfig.get_config_var('MULTIARCH'):
             masd = sysconfig.get_config_var('multiarchsubdir')
             if masd:

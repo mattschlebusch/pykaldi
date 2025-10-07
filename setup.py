@@ -1,19 +1,18 @@
 #!/usr/bin/env python
 """Setup configuration."""
-from __future__ import print_function
 
 import os
 import platform
 import subprocess
 import sys
+import shutil
 
-import distutils.command.build
+import setuptools.command.build
 import setuptools.command.build_ext
 import setuptools.command.install_lib
 import setuptools.command.test
 import setuptools.extension
 
-from distutils.file_util import copy_file
 from setuptools import setup, find_packages, Command
 from sysconfig import get_paths
 
@@ -215,11 +214,11 @@ def populate_extension_list():
     return extensions
 
 
-class build(distutils.command.build.build):
+class build(setuptools.command.build.build):
     def finalize_options(self):
         self.build_base = 'build'
         self.build_lib = 'build/lib'
-        distutils.command.build.build.finalize_options(self)
+        setuptools.command.build.build.finalize_options(self)
 
 
 class build_ext(setuptools.command.build_ext.build_ext):
@@ -355,8 +354,9 @@ setup(name = 'pykaldi',
           },
       packages = packages,
       package_data = {},
-      install_requires = ['enum34;python_version<"3.4"', 'numpy'],
+      install_requires = ['numpy'],
       setup_requires=['pytest-runner'],
       tests_require=['pytest'],
       zip_safe = False,
-      test_suite='tests')
+      test_suite='tests',
+      python_requires='>=3.7')

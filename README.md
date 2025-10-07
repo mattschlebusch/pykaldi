@@ -404,7 +404,7 @@ much trouble. Otherwise, you will likely need to tweak the installation scripts.
 
 ### Pip / whl packages
 
-You can now download official whl packages from our [github release page](https://github.com/pykaldi/pykaldi/releases). We have whl packages for Python 3.7, 3.8, ... , 3.11 on Linux and a few (experimental) builds for Mac M1/M2.
+You can now download official whl packages from our [github release page](https://github.com/pykaldi/pykaldi/releases). We have whl packages for Python 3.7+ on Linux and a few (experimental) builds for Mac M1/M2.
 
 If you decide to use a whl package then you can skip the next sections and head straight to "[Starting a new project with a pykaldi whl package](#starting-a-new-project-with-a-pykaldi-whl-package)" to setup your project. Note that you still need to compile a PyKaldi-compatible version of Kaldi.
 

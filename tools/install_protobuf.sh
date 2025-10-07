@@ -89,7 +89,7 @@ $PYTHON_EXECUTABLE setup.py build
 ####################################################################
 # Check write access to Python package dir
 ####################################################################
-PYTHON_PACKAGE_DIR=$($PYTHON_EXECUTABLE -c "from distutils.sysconfig import get_python_lib; print(get_python_lib())")
+PYTHON_PACKAGE_DIR=$($PYTHON_EXECUTABLE -c "import sysconfig; print(sysconfig.get_path('purelib'))")
 if [ ! -w $PYTHON_PACKAGE_DIR ]; then
     echo ""
     echo "*** PYTHON_PACKAGE_DIR=$PYTHON_PACKAGE_DIR"

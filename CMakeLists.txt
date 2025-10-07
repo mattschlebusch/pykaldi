@@ -11,10 +11,14 @@ endif()
 # Find dependencies
 ####################################################################################################
 
-# Find Python
-find_package(PythonInterp REQUIRED)
-find_package(PythonLibs REQUIRED)
-get_filename_component(PYTHON_LIB_DIR "${PYTHON_LIBRARIES}" PATH)
+# Find Python (use modern CMake 3.12+ approach)
+find_package(Python 3.7 COMPONENTS Interpreter Development REQUIRED)
+get_filename_component(PYTHON_LIB_DIR "${Python_LIBRARIES}" PATH)
+# Compatibility aliases for existing code
+set(PYTHON_EXECUTABLE "${Python_EXECUTABLE}")
+set(PYTHON_LIBRARIES "${Python_LIBRARIES}")
+set(PYTHON_INCLUDE_DIRS "${Python_INCLUDE_DIRS}")
+set(PYTHON_VERSION_MAJOR "${Python_VERSION_MAJOR}")
 
 # Find Numpy
 if(NOT NUMPY_INC_DIR)
